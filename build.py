@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://lancasterandmain.com"
 EMAIL = "info@lancasterandmain.com"
-FORM_ACTION = f"https://formsubmit.co/{EMAIL}"
+FORM_ACTION = "https://formsubmit.co/7bfa7ee50e921e8695fe89a54617ce76"
 
 import json
 ORG_LD = json.dumps({
