@@ -26,7 +26,7 @@ HUB_LD = '<script type="application/ld+json">' + json.dumps({
     "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/assets/hub-dashboard.jpg",
 }) + "</script>"
 
-NAV = [("/", "Home"), ("/erp-selection-hub/", "ERP Selection Hub"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/", "Home"), ("/erp-selection-hub/", "ERP Selection Hub"), ("/free-tools/", "Free Tools"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
 def page(path, title, desc, body, schema="", noindex=False):
@@ -85,6 +85,7 @@ def page(path, title, desc, body, schema="", noindex=False):
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/erp-selection-hub/">ERP Selection Hub</a></li>
+          <li><a href="/free-tools/">Free Tools</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
@@ -180,6 +181,18 @@ page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
     <div class="center"><h2>Inside the Hub</h2><p class="lede">What the most successful selection teams keep on record, in one workspace.</p></div>
     <div class="tiles">{tiles}</div>
     <p class="center" style="margin-top:36px"><a class="btn ghost" href="/erp-selection-hub/">See all nine stages</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center"><h2>Free ERP selection tools</h2><p class="lede">Start with a guide. When you want the work done for you, the Hub starts filled in.</p></div>
+    <div class="tiles">
+      <a class="tile" href="/tco-calculator/" style="text-decoration:none"><h3>ERP 5-Year TCO Calculator</h3><p>Compare up to three finalists over five years, with negotiation points built in.</p></a>
+      <a class="tile" href="/erp-checklist/" style="text-decoration:none"><h3>ERP Selection Checklist</h3><p>Six steps from scope to signed contract, in the order that keeps a selection defensible.</p></a>
+      <a class="tile" href="/erp-rfp-guide/" style="text-decoration:none"><h3>ERP RFP Guide</h3><p>What to put in an ERP RFP so vendor answers can be compared side by side.</p></a>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="btn ghost" href="/free-tools/">See all free tools</a></p>
   </div>
 </section>
 {CTA}""")
@@ -314,12 +327,179 @@ page("/privacy-policy/", "Privacy Policy | Lancaster & Main",
   </div>
 </section>""")
 
+
+# ---------- Free tools ----------
+
+def steps_html(items):
+    return '<ol class="steps">' + "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in items) + "</ol>"
+
+def tool_cta(text, btn="/tco-calculator/", label="Open the TCO calculator"):
+    return f"""<div class="tool-cta"><p style="margin:0 0 14px">{text}</p><a class="btn" href="{btn}">{label}</a> <a class="btn ghost" href="/erp-selection-hub/">See ERP Selection Hub</a></div>"""
+
+HUB_NOTE = "These guides are a blank page. ERP Selection Hub starts filled in, with requirements by process, RFP questions, demo scripts and scorecards ready for your team to review."
+
+TOOLS = [
+    ("/tco-calculator/", "ERP 5-Year TCO Calculator", "Compare up to three ERP finalists over five years, with negotiation points built in."),
+    ("/erp-checklist/", "ERP Selection Checklist", "Six steps from scope to signed contract, in the order that keeps a selection defensible."),
+    ("/erp-rfp-guide/", "ERP RFP Guide", "What to put in an ERP RFP so vendor answers can be compared side by side."),
+    ("/erp-demo-scoring/", "How to Score ERP Demos", "Scripts, checkpoints and a claim check that turn vendor demos into evidence."),
+]
+tool_tiles = "".join(f'<a class="tile" href="{h}" style="text-decoration:none"><h3>{t}</h3><p>{d}</p></a>' for h, t, d in TOOLS)
+
+page("/free-tools/", "Free ERP Selection Tools: TCO Calculator, Checklist, RFP and Demo Guides | Lancaster & Main",
+     "Free ERP selection tools: a five-year TCO calculator, a selection checklist, an RFP guide and a demo scoring guide.",
+     f"""
+<section class="hero"><div class="wrap narrow center">
+  <div class="eyebrow">Free tools</div>
+  <h1>Free ERP selection tools</h1>
+  <p class="lede">Practical guides for each step of a selection, from the team behind ERP Selection Hub.</p>
+</div></section>
+<section class="white"><div class="wrap"><div class="tiles" style="grid-template-columns:repeat(2,1fr)">{tool_tiles}</div>
+<div class="tool-cta center" style="max-width:760px;margin-left:auto;margin-right:auto"><p style="margin:0 0 14px">{HUB_NOTE}</p><a class="btn" href="/erp-selection-hub/">See ERP Selection Hub</a></div></div></section>
+{CTA}""")
+
+page("/erp-checklist/", "ERP Selection Checklist: 6 Steps to a Defensible Decision | Lancaster & Main",
+     "A six-step ERP selection checklist, from scope to signed contract, in the order that keeps the decision defensible.",
+     f"""
+<section class="hero"><div class="wrap narrow">
+  <div class="eyebrow">Free tool</div>
+  <h1>ERP selection checklist: discovery to signed contract</h1>
+  <p class="lede">Six steps, in the order the most successful selection teams run them.</p>
+</div></section>
+<section class="white"><div class="wrap narrow">
+{steps_html([
+  ("Define scope before vendors", "Write down company profile, entities, locations, users by role, go-live date and budget range. Vendors should respond to your boundaries, not set them."),
+  ("Capture requirements by process", "Gather must-have and should-have requirements by process area: order to cash, procure to pay, plan to produce, record to report. Give each one an owner."),
+  ("Build the long list on fit", "Shortlist vendors on documented fit for your industry, size and requirements, not on familiarity or whoever called first."),
+  ("Send one structured RFP", "Every vendor answers the same requirements on the same scale: native, configuration, workaround, roadmap or not available. That makes answers comparable."),
+  ("Script and score the demos", "Turn demo requirements into scenarios with checkpoints. Every evaluator scores each checkpoint as proven, partial, failed or not shown before the debrief."),
+  ("Price, partner, contract, decide", "Compare five-year cost with the TCO calculator, evaluate the implementation partner as its own selection, review the SOW for risk, then document why the winner won."),
+])}
+{tool_cta(HUB_NOTE)}
+</div></section>
+{CTA}""")
+
+page("/erp-rfp-guide/", "ERP RFP Guide: What to Include So Answers Compare | Lancaster & Main",
+     "What to put in an ERP RFP so vendor answers can be compared side by side: scope, requirements register, response scale, pricing format and demo timeline.",
+     f"""
+<section class="hero"><div class="wrap narrow">
+  <div class="eyebrow">Free tool</div>
+  <h1>What goes in an ERP RFP</h1>
+  <p class="lede">Six sections that make vendor answers comparable, line by line.</p>
+</div></section>
+<section class="white"><div class="wrap narrow">
+{steps_html([
+  ("Company and scope summary", "Entities, locations, users by role, current systems, integrations and go-live target. Vendors price and staff from this page, so make it complete."),
+  ("A requirements register", "Every requirement gets an ID, a process area, a priority (must have or should have) and a plain-language description. This is the core of the RFP."),
+  ("A fixed response scale", "Vendors answer each requirement as native, configuration, customization, third party, roadmap or not available, with a comment. No free-form essays."),
+  ("Pricing in your format", "Give vendors one pricing sheet: subscription by user type, modules, implementation, support and renewal increases for years two to five. Then run it through the TCO calculator."),
+  ("Implementation approach", "Ask who will be on the project, their experience in your industry, the methodology, the timeline and how change orders are handled."),
+  ("Demo scenarios and timeline", "Tell vendors which scenarios they will demo and when responses are due. Teams that publish the timeline get faster, cleaner answers."),
+])}
+{tool_cta(HUB_NOTE)}
+</div></section>
+{CTA}""")
+
+page("/erp-demo-scoring/", "How to Score ERP Demos: Scripts, Checkpoints, Claim Check | Lancaster & Main",
+     "How to score ERP vendor demos: script from your requirements, add checkpoints, use a four-level scale, score before the debrief and run a claim check.",
+     f"""
+<section class="hero"><div class="wrap narrow">
+  <div class="eyebrow">Free tool</div>
+  <h1>How to score ERP demos</h1>
+  <p class="lede">Turn vendor demos into evidence your team can compare.</p>
+</div></section>
+<section class="white"><div class="wrap narrow">
+{steps_html([
+  ("Script from your requirements", "Build scenarios from the requirements you flagged for demo, grouped by process area. The vendor follows your script, not their standard tour."),
+  ("Add checkpoints to every scenario", "Each scenario lists what must be shown on screen. Put the vendor's RFP answer next to each checkpoint so evaluators can compare claim and proof."),
+  ("Use a four-level scale", "Proven, partial, failed or not shown. A simple scale gets used the same way by every evaluator; ten-point scales drift by the second day."),
+  ("Score before the debrief", "Every evaluator scores alone, in writing, before the group talks. Otherwise the loudest voice in the room becomes the score."),
+  ("Run the claim check", "Anything answered as native in the RFP but not proven in the demo gets flagged. Those items become negotiation levers or must-verify items before contract."),
+  ("Decide who advances", "Close the demo stage on a decision: who moves to pricing and why. Then compare finalists over five years with the TCO calculator."),
+])}
+{tool_cta(HUB_NOTE)}
+</div></section>
+{CTA}""")
+
+CALC_JS = r"""
+<script>
+(function(){
+  var F=['Finalist A','Finalist B','Finalist C'];
+  var fields=[['users','Licensed users',50],['peruser','Subscription per user per year ($)',1200],['platform','Platform and module fees per year ($)',15000],['impl','Implementation, one time ($)',150000],['recurring','Support, integrations, hosting per year ($)',10000],['inc','Annual renewal increase (%)',5]];
+  var tb=document.getElementById('tco-body');
+  var names=document.getElementById('tco-names');
+  F.forEach(function(n,i){var th=document.createElement('th');th.className='name';th.innerHTML='<input aria-label="Finalist '+(i+1)+' name" value="'+n+'" data-i="'+i+'" data-k="name">';names.appendChild(th);});
+  fields.forEach(function(f){var tr=document.createElement('tr');tr.innerHTML='<td>'+f[1]+'</td>'+F.map(function(_,i){return '<td><input type="number" min="0" step="any" aria-label="'+f[1]+', finalist '+(i+1)+'" data-i="'+i+'" data-k="'+f[0]+'" value="'+(i===0?f[2]:'')+'"></td>';}).join('');tb.appendChild(tr);});
+  function v(i,k){var e=document.querySelector('[data-i="'+i+'"][data-k="'+k+'"]');return parseFloat(e&&e.value)||0;}
+  function nm(i){return document.querySelector('[data-i="'+i+'"][data-k="name"]').value||F[i];}
+  var $=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  function calc(){
+    var res=F.map(function(_,i){
+      var users=v(i,'users'),annual=users*v(i,'peruser')+v(i,'platform')+v(i,'recurring'),inc=v(i,'inc')/100,years=[],tot=0;
+      for(var y=0;y<5;y++){var c=annual*Math.pow(1+inc,y)+(y===0?v(i,'impl'):0);years.push(c);tot+=c;}
+      var firstSw=users*v(i,'peruser')+v(i,'platform');
+      return {i:i,used:annual>0||v(i,'impl')>0,years:years,tot:tot,users:users,impl:v(i,'impl'),firstSw:firstSw,inc:v(i,'inc')};
+    });
+    var foot=document.getElementById('tco-foot');foot.innerHTML='';
+    for(var y=0;y<5;y++){var tr=document.createElement('tr');tr.innerHTML='<td>Year '+(y+1)+(y===0?' (incl. implementation)':'')+'</td>'+res.map(function(r){return '<td>'+(r.used?$(r.years[y]):'')+'</td>';}).join('');foot.appendChild(tr);}
+    var used=res.filter(function(r){return r.used;});
+    var min=used.length?Math.min.apply(null,used.map(function(r){return r.tot;})):0;
+    var t=document.createElement('tr');t.innerHTML='<td>Five-year total</td>'+res.map(function(r){return '<td class="'+(r.used&&r.tot===min&&used.length>1?'best':'')+'">'+(r.used?$(r.tot):'')+'</td>';}).join('');foot.appendChild(t);
+    var u=document.createElement('tr');u.innerHTML='<td>Five-year cost per user</td>'+res.map(function(r){return '<td>'+(r.used&&r.users?$(r.tot/r.users):'')+'</td>';}).join('');foot.appendChild(u);
+    var L=[];
+    if(used.length>1){var lo=used.reduce(function(a,b){return a.tot<=b.tot?a:b;});used.forEach(function(r){if(r!==lo&&lo.tot>0){var gap=r.tot-lo.tot;L.push(nm(r.i)+' costs '+$(gap)+' ('+Math.round(gap/lo.tot*100)+'%) more over five years than '+nm(lo.i)+'. Put the gap to them and ask what the extra buys.');}});}
+    used.forEach(function(r){
+      if(r.firstSw>0&&r.impl>=2*r.firstSw)L.push(nm(r.i)+': implementation is '+(r.impl/r.firstSw).toFixed(1)+'x first-year software. Ask for a fixed or capped fee paid against accepted milestones, with 10 to 15% held back until go-live.');
+      if(r.inc>=5)L.push(nm(r.i)+': a '+r.inc+'% annual increase compounds. Ask for renewal caps for years two to five written into the order form.');
+      if(r.inc===0)L.push(nm(r.i)+': 0% increase assumed. Confirm the renewal cap in writing, since uncapped renewals are where five-year costs drift.');
+    });
+    var ul=document.getElementById('tco-levers');ul.innerHTML=L.length?L.map(function(x){return '<li>'+x.replace(/</g,'&lt;')+'</li>';}).join(''):'<li>Enter at least one finalist to see negotiation points.</li>';
+  }
+  document.getElementById('tco').addEventListener('input',calc);calc();
+})();
+</script>"""
+
+page("/tco-calculator/", "ERP 5-Year TCO Calculator: Compare Finalists | Lancaster & Main",
+     "Free ERP five-year total cost of ownership calculator. Compare up to three finalists on subscription, implementation, recurring costs and renewal increases.",
+     f"""
+<section class="hero"><div class="wrap narrow">
+  <div class="eyebrow">Free tool</div>
+  <h1>ERP 5-year TCO calculator</h1>
+  <p class="lede">Compare up to three finalists on the same five-year footing. Negotiation points update as you type. Nothing you enter leaves your browser.</p>
+</div></section>
+<section class="white"><div class="wrap">
+  <div class="card calc" id="tco">
+    <table>
+      <thead><tr id="tco-names"><th>Cost input</th></tr></thead>
+      <tbody id="tco-body"></tbody>
+      <tfoot id="tco-foot"></tfoot>
+    </table>
+    <p class="note" style="margin-top:12px">Assumes renewal increases apply to all recurring costs from year two. Implementation is counted in year one.</p>
+  </div>
+  <div class="two" style="margin-top:40px">
+    <div><h2>Negotiation points</h2><ul class="levers" id="tco-levers"></ul></div>
+    <div>
+      <h2>How to compare ERP costs</h2>
+      {steps_html([
+        ("Price the users you will license", "Price year one on licensed users by role, not the vendor's starter bundle. A low per-user price on the wrong user count is not a low price."),
+        ("Take implementation from the SOW", "Use the implementation partner's statement of work, not the software vendor's estimate. Implementation often runs two or more times first-year software."),
+        ("Count every recurring cost", "Support tiers, add-on modules, integrations and hosting all renew. Leave one out and the cheaper finalist can become the expensive one by year three."),
+        ("Check the renewal increase", "A higher annual increase compounds every year. Ask for renewal caps for years two to five written into the order form, not just quoted."),
+        ("Compare on the same footing", "Line every finalist up over the same five years with the same assumptions. That five-year number, not the first-year quote, is the one to negotiate from."),
+      ])}
+    </div>
+  </div>
+  {tool_cta("ERP Selection Hub runs this comparison inside a full selection, tied to your requirements and demo evidence. Book a working session to review your numbers.", btn="/contact/", label="Book a 30-minute strategy call")}
+</div></section>
+{CALC_JS}
+{CTA}""")
+
 # 404, robots, sitemap, CNAME
 page("/404/", "Page not found | Lancaster & Main", "Page not found.", """
 <section class="hero"><div class="wrap narrow center"><h1>Page not found.</h1><p class="lede">That page doesn't exist.</p><a class="btn" href="/">Go to the homepage</a></div></section>""", noindex=True)
 (ROOT / "404.html").write_text((ROOT / "404" / "index.html").read_text())
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls = ["/", "/erp-selection-hub/", "/about/", "/contact/", "/privacy-policy/"]
+urls = ["/", "/erp-selection-hub/", "/free-tools/", "/tco-calculator/", "/erp-checklist/", "/erp-rfp-guide/", "/erp-demo-scoring/", "/about/", "/contact/", "/privacy-policy/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-24</lastmod></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "CNAME").write_text("lancasterandmain.com")

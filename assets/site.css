@@ -105,3 +105,23 @@ textarea{min-height:140px;resize:vertical}
 .legal{margin-top:40px;padding-top:20px;border-top:1px solid #23394a;font-size:14px}
 .prose h2{font-size:22px;margin-top:2em}
 .prose p{color:var(--muted)}
+
+/* free tools */
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:22px 0 22px 64px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li:before{counter-increment:st;content:counter(st);position:absolute;left:0;top:22px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800}
+.steps h3{margin:8px 0 6px}
+.steps p{margin:0;color:var(--muted)}
+.tool-cta{margin-top:40px;padding:28px;border-radius:10px;background:var(--cream);border:1px solid var(--line)}
+.calc{overflow-x:auto}
+.calc table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.calc th,.calc td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+.calc th:first-child,.calc td:first-child{text-align:left}
+.calc thead th{font-family:var(--head);font-weight:800;background:var(--cream)}
+.calc input{padding:8px 10px;font-size:15px;text-align:right;min-width:110px}
+.calc .name input{text-align:left}
+.calc tfoot td{font-weight:700;font-family:var(--head)}
+.calc .best{color:var(--green-d)}
+.note{font-size:14px;color:var(--muted)}
+.levers li{margin-bottom:8px}

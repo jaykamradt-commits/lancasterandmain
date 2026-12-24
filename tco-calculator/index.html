@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERP 5-Year TCO Calculator: Compare Finalists | Lancaster & Main</title>
+<meta name="description" content="Free ERP five-year total cost of ownership calculator. Compare up to three finalists on subscription, implementation, recurring costs and renewal increases.">
+<link rel="canonical" href="https://lancasterandmain.com/tco-calculator/">
+<meta property="og:title" content="ERP 5-Year TCO Calculator: Compare Finalists | Lancaster & Main">
+<meta property="og:description" content="Free ERP five-year total cost of ownership calculator. Compare up to three finalists on subscription, implementation, recurring costs and renewal increases.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lancasterandmain.com/tco-calculator/">
+<meta property="og:image" content="https://lancasterandmain.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Lancaster &amp; Main">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ERP 5-Year TCO Calculator: Compare Finalists | Lancaster & Main">
+<meta name="twitter:description" content="Free ERP five-year total cost of ownership calculator. Compare up to three finalists on subscription, implementation, recurring costs and renewal increases.">
+<meta name="twitter:image" content="https://lancasterandmain.com/assets/og-image.jpg">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lancasterandmain.com/#org", "name": "Lancaster & Main", "url": "https://lancasterandmain.com/", "logo": "https://lancasterandmain.com/assets/lm-icon-512.png", "email": "info@lancasterandmain.com", "description": "Vendor-neutral ERP selection software and advisory for mid-market companies."}, {"@type": "WebSite", "@id": "https://lancasterandmain.com/#site", "name": "Lancaster & Main", "url": "https://lancasterandmain.com/", "publisher": {"@id": "https://lancasterandmain.com/#org"}}]}</script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/lm-favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/lm-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Lancaster &amp; Main home"><img src="/assets/lm-logo-horizontal-white.png" alt="Lancaster &amp; Main" width="227" height="44"></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/erp-selection-hub/">ERP Selection Hub</a><a href="/free-tools/">Free Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="btn" href="/contact/">Book a Call</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero"><div class="wrap narrow">
+  <div class="eyebrow">Free tool</div>
+  <h1>ERP 5-year TCO calculator</h1>
+  <p class="lede">Compare up to three finalists on the same five-year footing. Negotiation points update as you type. Nothing you enter leaves your browser.</p>
+</div></section>
+<section class="white"><div class="wrap">
+  <div class="card calc" id="tco">
+    <table>
+      <thead><tr id="tco-names"><th>Cost input</th></tr></thead>
+      <tbody id="tco-body"></tbody>
+      <tfoot id="tco-foot"></tfoot>
+    </table>
+    <p class="note" style="margin-top:12px">Assumes renewal increases apply to all recurring costs from year two. Implementation is counted in year one.</p>
+  </div>
+  <div class="two" style="margin-top:40px">
+    <div><h2>Negotiation points</h2><ul class="levers" id="tco-levers"></ul></div>
+    <div>
+      <h2>How to compare ERP costs</h2>
+      <ol class="steps"><li><h3>Price the users you will license</h3><p>Price year one on licensed users by role, not the vendor's starter bundle. A low per-user price on the wrong user count is not a low price.</p></li><li><h3>Take implementation from the SOW</h3><p>Use the implementation partner's statement of work, not the software vendor's estimate. Implementation often runs two or more times first-year software.</p></li><li><h3>Count every recurring cost</h3><p>Support tiers, add-on modules, integrations and hosting all renew. Leave one out and the cheaper finalist can become the expensive one by year three.</p></li><li><h3>Check the renewal increase</h3><p>A higher annual increase compounds every year. Ask for renewal caps for years two to five written into the order form, not just quoted.</p></li><li><h3>Compare on the same footing</h3><p>Line every finalist up over the same five years with the same assumptions. That five-year number, not the first-year quote, is the one to negotiate from.</p></li></ol>
+    </div>
+  </div>
+  <div class="tool-cta"><p style="margin:0 0 14px">ERP Selection Hub runs this comparison inside a full selection, tied to your requirements and demo evidence. Book a working session to review your numbers.</p><a class="btn" href="/contact/">Book a 30-minute strategy call</a> <a class="btn ghost" href="/erp-selection-hub/">See ERP Selection Hub</a></div>
+</div></section>
+
+<script>
+(function(){
+  var F=['Finalist A','Finalist B','Finalist C'];
+  var fields=[['users','Licensed users',50],['peruser','Subscription per user per year ($)',1200],['platform','Platform and module fees per year ($)',15000],['impl','Implementation, one time ($)',150000],['recurring','Support, integrations, hosting per year ($)',10000],['inc','Annual renewal increase (%)',5]];
+  var tb=document.getElementById('tco-body');
+  var names=document.getElementById('tco-names');
+  F.forEach(function(n,i){var th=document.createElement('th');th.className='name';th.innerHTML='<input aria-label="Finalist '+(i+1)+' name" value="'+n+'" data-i="'+i+'" data-k="name">';names.appendChild(th);});
+  fields.forEach(function(f){var tr=document.createElement('tr');tr.innerHTML='<td>'+f[1]+'</td>'+F.map(function(_,i){return '<td><input type="number" min="0" step="any" aria-label="'+f[1]+', finalist '+(i+1)+'" data-i="'+i+'" data-k="'+f[0]+'" value="'+(i===0?f[2]:'')+'"></td>';}).join('');tb.appendChild(tr);});
+  function v(i,k){var e=document.querySelector('[data-i="'+i+'"][data-k="'+k+'"]');return parseFloat(e&&e.value)||0;}
+  function nm(i){return document.querySelector('[data-i="'+i+'"][data-k="name"]').value||F[i];}
+  var $=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  function calc(){
+    var res=F.map(function(_,i){
+      var users=v(i,'users'),annual=users*v(i,'peruser')+v(i,'platform')+v(i,'recurring'),inc=v(i,'inc')/100,years=[],tot=0;
+      for(var y=0;y<5;y++){var c=annual*Math.pow(1+inc,y)+(y===0?v(i,'impl'):0);years.push(c);tot+=c;}
+      var firstSw=users*v(i,'peruser')+v(i,'platform');
+      return {i:i,used:annual>0||v(i,'impl')>0,years:years,tot:tot,users:users,impl:v(i,'impl'),firstSw:firstSw,inc:v(i,'inc')};
+    });
+    var foot=document.getElementById('tco-foot');foot.innerHTML='';
+    for(var y=0;y<5;y++){var tr=document.createElement('tr');tr.innerHTML='<td>Year '+(y+1)+(y===0?' (incl. implementation)':'')+'</td>'+res.map(function(r){return '<td>'+(r.used?$(r.years[y]):'')+'</td>';}).join('');foot.appendChild(tr);}
+    var used=res.filter(function(r){return r.used;});
+    var min=used.length?Math.min.apply(null,used.map(function(r){return r.tot;})):0;
+    var t=document.createElement('tr');t.innerHTML='<td>Five-year total</td>'+res.map(function(r){return '<td class="'+(r.used&&r.tot===min&&used.length>1?'best':'')+'">'+(r.used?$(r.tot):'')+'</td>';}).join('');foot.appendChild(t);
+    var u=document.createElement('tr');u.innerHTML='<td>Five-year cost per user</td>'+res.map(function(r){return '<td>'+(r.used&&r.users?$(r.tot/r.users):'')+'</td>';}).join('');foot.appendChild(u);
+    var L=[];
+    if(used.length>1){var lo=used.reduce(function(a,b){return a.tot<=b.tot?a:b;});used.forEach(function(r){if(r!==lo&&lo.tot>0){var gap=r.tot-lo.tot;L.push(nm(r.i)+' costs '+$(gap)+' ('+Math.round(gap/lo.tot*100)+'%) more over five years than '+nm(lo.i)+'. Put the gap to them and ask what the extra buys.');}});}
+    used.forEach(function(r){
+      if(r.firstSw>0&&r.impl>=2*r.firstSw)L.push(nm(r.i)+': implementation is '+(r.impl/r.firstSw).toFixed(1)+'x first-year software. Ask for a fixed or capped fee paid against accepted milestones, with 10 to 15% held back until go-live.');
+      if(r.inc>=5)L.push(nm(r.i)+': a '+r.inc+'% annual increase compounds. Ask for renewal caps for years two to five written into the order form.');
+      if(r.inc===0)L.push(nm(r.i)+': 0% increase assumed. Confirm the renewal cap in writing, since uncapped renewals are where five-year costs drift.');
+    });
+    var ul=document.getElementById('tco-levers');ul.innerHTML=L.length?L.map(function(x){return '<li>'+x.replace(/</g,'&lt;')+'</li>';}).join(''):'<li>Enter at least one finalist to see negotiation points.</li>';
+  }
+  document.getElementById('tco').addEventListener('input',calc);calc();
+})();
+</script>
+
+<section class="dark on-dark">
+  <div class="wrap center narrow">
+    <h2>Start your ERP selection right.</h2>
+    <p class="lede">We are taking on a small group of founding clients, with pricing scoped to your selection. Start with a 30-minute working conversation, not a product demo.</p>
+    <a class="btn" href="/contact/">Book a 30-minute strategy call</a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/lm-logo-horizontal-white.png" alt="Lancaster &amp; Main" width="206" height="40">
+        <p>Vendor-neutral ERP selection for mid-market teams.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/erp-selection-hub/">ERP Selection Hub</a></li>
+          <li><a href="/free-tools/">Free Tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="mailto:info@lancasterandmain.com">info@lancasterandmain.com</a></li>
+          <li><a href="/contact/">Book a 30-minute strategy call</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">&copy; 2026 Lancaster &amp; Main. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
