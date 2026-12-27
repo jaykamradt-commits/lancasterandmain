@@ -125,3 +125,18 @@ textarea{min-height:140px;resize:vertical}
 .calc .best{color:var(--green-d)}
 .note{font-size:14px;color:var(--muted)}
 .levers li{margin-bottom:8px}
+
+/* services */
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.tiles.four{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tiles.four{grid-template-columns:1fr}}
+.stages.plain li{grid-template-columns:1fr}
+.stages.plain li:first-child{padding-top:0}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:28px}
+.jump a{font-family:var(--head);font-weight:700;font-size:15px;text-underline-offset:5px;text-decoration-color:var(--green);text-decoration-thickness:2px}
+section[id]{scroll-margin-top:79px}
+.tile .when{color:var(--ink);font-weight:600;margin-bottom:16px}
+.tile .checks li{font-size:15.5px;margin-bottom:10px}
+.checks+.btn{margin-top:14px}
+@media(max-width:900px){.sticky{position:static}}
+@media(min-width:861px) and (max-width:1080px){.nav{gap:16px}.nav a{font-size:14px}.nav .btn{padding:10px 12px}.brand img{height:36px}}

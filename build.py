@@ -26,7 +26,7 @@ HUB_LD = '<script type="application/ld+json">' + json.dumps({
     "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/assets/hub-dashboard.jpg",
 }) + "</script>"
 
-NAV = [("/", "Home"), ("/erp-selection-hub/", "ERP Selection Hub"), ("/free-tools/", "Free Tools"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/", "Home"), ("/services/", "Services"), ("/erp-selection-hub/", "ERP Selection Hub"), ("/free-tools/", "Free Tools"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
 def page(path, title, desc, body, schema="", noindex=False):
@@ -79,11 +79,12 @@ def page(path, title, desc, body, schema="", noindex=False):
     <div class="foot-grid">
       <div>
         <img src="/assets/lm-logo-horizontal-white.png" alt="Lancaster &amp; Main" width="206" height="40">
-        <p>Vendor-neutral ERP selection for mid-market teams.</p>
+        <p>ERP selection and advisory for mid-market teams.</p>
       </div>
       <div>
         <ul>
           <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
           <li><a href="/erp-selection-hub/">ERP Selection Hub</a></li>
           <li><a href="/free-tools/">Free Tools</a></li>
           <li><a href="/about/">About</a></li>
@@ -144,7 +145,35 @@ STAGES = [
     ("Final Decision Package", "Compile a weighted, evidence-backed decision your leadership team can review, approve and sign."),
 ]
 
+# Selection leads. Each offer: anchor, name, short text for the home page.
+SERVICES = [
+    ("selection", "ERP Selection", "Choose the right system and implementation partner, with evidence behind every score."),
+    ("change-management", "Change Management", "Get your people ready before the system arrives, and using it after it does."),
+    ("implementation-advisory", "Implementation Advisory", "An experienced advisor on your side of the table while your partner builds."),
+    ("recovery-optimization", "ERP Recovery & Optimization", "Settle a rough go-live, turn around a struggling ERP, or get more from one that works."),
+]
+
+SERVICES_CTA = """
+<section class="dark on-dark">
+  <div class="wrap center narrow">
+    <h2>Not sure where to start?</h2>
+    <p class="lede">Tell us where your ERP project stands. We will tell you what we would do next, even if that is nothing yet.</p>
+    <a class="btn" href="/contact/">Book a 30-minute strategy call</a>
+  </div>
+</section>"""
+
+
+def offers(items):
+    return '<ol class="stages plain">' + "".join(f"<li><div><h3>{t}</h3><p>{d}</p></div></li>" for t, d in items) + "</ol>"
+
+
+def checks(items):
+    return '<ul class="checks">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
 # ---------- Home ----------
+service_tiles = "".join(
+    f'<a class="tile" href="/services/#{a}" style="text-decoration:none"><h3>{t.replace("&", "&amp;")}</h3><p>{d}</p></a>' for a, t, d in SERVICES)
 tiles = "".join(f'<div class="tile"><h3>{t}</h3><p>{d}</p></div>' for t, d in TILES)
 page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
      "Run your ERP selection with evidence, not guesswork. Requirements, vendor answers, scripted demos, five-year cost and contract review in one workspace.",
@@ -186,6 +215,14 @@ page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
 
 <section>
   <div class="wrap">
+    <div class="center"><h2>Help at every phase</h2><p class="lede">Selection is where we start. We can stay with you through the change, the implementation and what comes after go-live.</p></div>
+    <div class="tiles four">{service_tiles}</div>
+    <p class="center" style="margin-top:36px"><a class="btn ghost" href="/services/">See all services</a></p>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
     <div class="center"><h2>Free ERP selection tools</h2><p class="lede">Start with a guide. When you want the work done for you, the Hub starts filled in.</p></div>
     <div class="tiles">
       <a class="tile" href="/tco-calculator/" style="text-decoration:none"><h3>ERP 5-Year TCO Calculator</h3><p>Compare up to three finalists over five years, with negotiation points built in.</p></a>
@@ -196,6 +233,99 @@ page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
   </div>
 </section>
 {CTA}""")
+
+# ---------- Services ----------
+page("/services/", "ERP Services: Selection, Change Management, Advisory, Recovery | Lancaster & Main",
+     "ERP selection, change management, implementation advisory, and ERP recovery and optimization for mid-market companies. Client-side help at every phase.",
+     f"""
+<section class="hero">
+  <div class="wrap narrow center">
+    <div class="eyebrow">Services</div>
+    <h1>On your side of the table, from first idea to well after go-live.</h1>
+    <p class="lede">Start with the right decision. Then keep someone in the room who works for you, not for the software vendor or the implementation partner.</p>
+    <p class="jump"><a href="#selection">Selection</a><a href="#change-management">Change Management</a><a href="#implementation-advisory">Implementation Advisory</a><a href="#recovery-optimization">Recovery &amp; Optimization</a></p>
+  </div>
+</section>
+
+<section class="white" id="selection">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">Start here</div>
+      <h2>ERP Selection</h2>
+      <p class="lede">Choose the system and the implementation partner with evidence your leadership team can defend.</p>
+      <p>We run your selection in the ERP Selection Hub, our nine-stage workspace. Your team, the vendors and the evaluators all work from the same requirements and the same scorecards.</p>
+      {checks(["Requirements by business process, ranked by what matters most",
+               "An RFP that gives you answers you can compare",
+               "Scripted demos, scored on what each vendor proved",
+               "Five-year cost, partner selection and contract review",
+               "One decision package for your executives or board"])}
+      <a class="btn" href="/erp-selection-hub/">See the ERP Selection Hub</a>
+    </div>
+    <div class="sticky">
+      {shot('/assets/hub-responses.jpg', 'RFP Response Analysis: every vendor answer side by side, grouped by process area', w=1080, h=823)}
+      <p class="caption">Vendor answers side by side in the Hub. Sample data.</p>
+    </div>
+  </div>
+</section>
+
+<section id="change-management">
+  <div class="wrap two">
+    <div class="sticky">
+      <div class="eyebrow">Before, during and after</div>
+      <h2>Change Management</h2>
+      <p class="lede">The software is only half of the project. The other half is whether your people understand it, trust it and use it.</p>
+      <p>Start before you choose a system, while your team can still shape the decision. Take the whole program, or begin with the Readiness Check.</p>
+      <div class="card">
+        <h3>A good first step: the Readiness Check</h3>
+        <p style="margin:0;color:var(--muted)">A five-minute survey for your team and a review of ten project basics. You get a report showing where you are ready, where you are not, and what to do next. Names are never attached to answers.</p>
+      </div>
+    </div>
+    <div>{offers([
+        ("Readiness Check", "Find out how prepared your people and your project are, by team and by level."),
+        ("Leadership alignment", "Agree on why you are doing this, what success looks like and what each sponsor will do."),
+        ("Stakeholder and impact map", "See which teams change the most, what changes for them and who owns it."),
+        ("Communication plan", "The right message to each group, from the right person, before the rumors start."),
+        ("Training plan", "What each role needs to learn, how they will learn it and when."),
+        ("Change champions", "Respected people in each department who test early, answer questions and bring back the truth."),
+        ("Resistance and risk tracking", "Concerns written down, traced to their cause and answered."),
+        ("Adoption after go-live", "Check who is using the system, find out why others are not, and coach where it counts."),
+    ])}</div>
+  </div>
+</section>
+
+<section class="white" id="implementation-advisory">
+  <div class="wrap two">
+    <div class="sticky">
+      <div class="eyebrow">While your partner builds</div>
+      <h2>Implementation Advisory</h2>
+      <p class="lede">Your implementation partner manages their project. We help you manage yours.</p>
+      <p>We advise your sponsor and project lead from kickoff to go-live. We do not configure the system, so when we say you are ready, or not ready, we have no build work to protect.</p>
+    </div>
+    <div>{offers([
+        ("Project setup", "Charter, roles, decision rights and a steering committee that makes decisions."),
+        ("Holding to what was sold", "Your requirements, the vendor's promises and the contract, checked against what gets delivered."),
+        ("Risks, issues and decisions", "One current list with owners and dates, so nothing important gets lost between meetings."),
+        ("Quality checkpoints", "An outside look at data, testing, training and open defects before each milestone."),
+        ("Go or no-go", "Clear criteria agreed early, and a straight recommendation when the date arrives."),
+    ])}</div>
+  </div>
+</section>
+
+<section id="recovery-optimization">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="eyebrow">After go-live</div>
+      <h2>ERP Recovery &amp; Optimization</h2>
+      <p class="lede">Going live is not the finish line. Wherever you are after it, there is a way forward that does not begin with buying another system.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><h3>Stabilize</h3><p class="when">You went live recently and it is rough.</p>{checks(["A health check of roles, workflows, integrations, reports and data", "Issues sorted by business impact, with owners", "A weekly rhythm until the noise settles"])}</div>
+      <div class="tile"><h3>Recover</h3><p class="when">The project is stuck, or people have gone back to spreadsheets.</p>{checks(["An honest review of what went wrong", "An assessment of your partner and your own team", "Quick wins, a realistic new timeline and a relaunch plan"])}</div>
+      <div class="tile"><h3>Optimize</h3><p class="when">It works, but you expected more from it.</p>{checks(["Results compared with the original business case", "Manual work worth automating or integrating", "A 12-month roadmap your leaders can fund"])}</div>
+    </div>
+  </div>
+</section>
+{SERVICES_CTA}""")
 
 # ---------- Hub ----------
 stages = "".join(f'<li><span class="n">{i}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(STAGES, 1))
@@ -256,19 +386,19 @@ page("/about/", "About Lancaster & Main: 25 Years Client-Side ERP",
 
 # ---------- Contact ----------
 page("/contact/", "Book a Strategy Call | Lancaster & Main",
-     "Book a 30-minute working session on your ERP selection: your current system, timeline and team capacity. No pitch, no obligation.",
+     "Book a 30-minute working session on your ERP project: your current system, timeline and team capacity. No pitch, no obligation.",
      f"""
 <section class="hero">
   <div class="wrap two">
     <div>
       <div class="eyebrow">Contact</div>
       <h1>Book a 30-minute strategy call.</h1>
-      <p class="lede">Tell us where you are in your selection. We will follow up within one business day to set a time.</p>
+      <p class="lede">Tell us where your ERP project stands. We will follow up within one business day to set a time.</p>
       <div class="card" style="margin-top:28px">
         <h3>What to expect</h3>
         <ul class="checks">
           <li>A working session on your current system, timeline and team capacity.</li>
-          <li>Straight input on where your selection stands and what the next step should be.</li>
+          <li>Straight input on where you stand and what the next step should be.</li>
           <li>No pitch and no obligation.</li>
         </ul>
         <p style="margin:0;color:var(--muted)">Prefer email? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
@@ -288,7 +418,7 @@ page("/contact/", "Book a Strategy Call | Lancaster & Main",
           <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
           <div><label for="erp">Current ERP</label><input id="erp" name="current_erp" placeholder="For example QuickBooks, Sage, Epicor"></div>
         </div>
-        <div><label for="msg">Where are you in your selection?</label><textarea id="msg" name="message"></textarea></div>
+        <div><label for="msg">Where does your ERP project stand?</label><textarea id="msg" name="message"></textarea></div>
         <div><button class="btn" type="submit">Send request</button></div>
       </form>
     </div>
@@ -499,7 +629,7 @@ page("/404/", "Page not found | Lancaster & Main", "Page not found.", """
 <section class="hero"><div class="wrap narrow center"><h1>Page not found.</h1><p class="lede">That page doesn't exist.</p><a class="btn" href="/">Go to the homepage</a></div></section>""", noindex=True)
 (ROOT / "404.html").write_text((ROOT / "404" / "index.html").read_text())
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls = ["/", "/erp-selection-hub/", "/free-tools/", "/tco-calculator/", "/erp-checklist/", "/erp-rfp-guide/", "/erp-demo-scoring/", "/about/", "/contact/", "/privacy-policy/"]
+urls = ["/", "/services/", "/erp-selection-hub/", "/free-tools/", "/tco-calculator/", "/erp-checklist/", "/erp-rfp-guide/", "/erp-demo-scoring/", "/about/", "/contact/", "/privacy-policy/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-12-24</lastmod></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "CNAME").write_text("lancasterandmain.com")
