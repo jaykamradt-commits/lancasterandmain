@@ -148,6 +148,7 @@ STAGES = [
 # Selection leads. Each offer: anchor, name, short text for the home page.
 SERVICES = [
     ("selection", "ERP Selection", "Choose the right system and implementation partner, with evidence behind every score."),
+    ("contract-negotiation", "Contract Negotiation", "Lower the price and fix the terms before you sign, with a record of what you saved."),
     ("change-management", "Change Management", "Get your people ready before the system arrives, and using it after it does."),
     ("implementation-advisory", "Implementation Advisory", "An experienced advisor on your side of the table while your partner builds."),
     ("recovery-optimization", "ERP Recovery & Optimization", "Settle a rough go-live, turn around a struggling ERP, or get more from one that works."),
@@ -215,8 +216,8 @@ page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
 
 <section>
   <div class="wrap">
-    <div class="center"><h2>Help at every phase</h2><p class="lede">Selection is where we start. We can stay with you through the change, the implementation and what comes after go-live.</p></div>
-    <div class="tiles four">{service_tiles}</div>
+    <div class="center"><h2>Help at every phase</h2><p class="lede">Selection is where we start. We can stay with you through the contract, the change, the implementation and what comes after go-live.</p></div>
+    <div class="tiles">{service_tiles}</div>
     <p class="center" style="margin-top:36px"><a class="btn ghost" href="/services/">See all services</a></p>
   </div>
 </section>
@@ -235,15 +236,15 @@ page("/", "ERP Selection Software for Mid-Market Teams | Lancaster & Main",
 {CTA}""")
 
 # ---------- Services ----------
-page("/services/", "ERP Services: Selection, Change Management, Advisory, Recovery | Lancaster & Main",
-     "ERP selection, change management, implementation advisory, and ERP recovery and optimization for mid-market companies. Client-side help at every phase.",
+page("/services/", "ERP Services: Selection, Negotiation, Change Management, Advisory | Lancaster & Main",
+     "ERP selection, contract negotiation, change management, implementation advisory and ERP recovery for mid-market companies. Client-side help at every phase.",
      f"""
 <section class="hero">
   <div class="wrap narrow center">
     <div class="eyebrow">Services</div>
     <h1>On your side of the table, from first idea to well after go-live.</h1>
     <p class="lede">Start with the right decision. Then keep someone in the room who works for you, not for the software vendor or the implementation partner.</p>
-    <p class="jump"><a href="#selection">Selection</a><a href="#change-management">Change Management</a><a href="#implementation-advisory">Implementation Advisory</a><a href="#recovery-optimization">Recovery &amp; Optimization</a></p>
+    <p class="jump"><a href="#selection">Selection</a><a href="#contract-negotiation">Contract Negotiation</a><a href="#change-management">Change Management</a><a href="#implementation-advisory">Implementation Advisory</a><a href="#recovery-optimization">Recovery &amp; Optimization</a></p>
   </div>
 </section>
 
@@ -268,7 +269,30 @@ page("/services/", "ERP Services: Selection, Change Management, Advisory, Recove
   </div>
 </section>
 
-<section id="change-management">
+<section id="contract-negotiation">
+  <div class="wrap two">
+    <div class="sticky">
+      <div class="eyebrow">Before you sign</div>
+      <h2>Contract Negotiation</h2>
+      <p class="lede">The vendor negotiates contracts every week. You may do it once in ten years. We even that up.</p>
+      <p>We review the software contract and the statement of work, tell you what to ask for, and work with you until the price and the terms are ones you can live with. You make the decisions and you sign.</p>
+      <div class="card">
+        <h3>You see exactly what was saved</h3>
+        <p style="margin:0;color:var(--muted)">Before we start, you confirm the vendor's first written quote as the starting point. After you sign, you get a statement comparing it with the final price. Our fee is a fixed amount plus a share of the software savings, up to a limit we agree with you in writing. If the software price does not come down, there is no share to pay.</p>
+      </div>
+    </div>
+    <div>{offers([
+        ("Quote and SOW review", "Every line checked against what you need: users, modules, hours, assumptions and what was left out."),
+        ("A negotiation plan", "What to ask for, in what order, and what you can offer in return."),
+        ("Software price", "Discounts, user counts and the committed term, compared for the same scope."),
+        ("Terms that protect you later", "Limits on yearly increases, fixed prices for adding users, and the right to take your data with you."),
+        ("Implementation terms", "Payments tied to finished work, and clear rules for change orders."),
+        ("Savings Record", "First quote, signed price and every term you won, kept in one place."),
+    ])}<p class="caption" style="text-align:left">We are not a law firm. Your attorney should review the contracts before you sign.</p></div>
+  </div>
+</section>
+
+<section class="white" id="change-management">
   <div class="wrap two">
     <div class="sticky">
       <div class="eyebrow">Before, during and after</div>
@@ -293,7 +317,7 @@ page("/services/", "ERP Services: Selection, Change Management, Advisory, Recove
   </div>
 </section>
 
-<section class="white" id="implementation-advisory">
+<section id="implementation-advisory">
   <div class="wrap two">
     <div class="sticky">
       <div class="eyebrow">While your partner builds</div>
@@ -311,7 +335,7 @@ page("/services/", "ERP Services: Selection, Change Management, Advisory, Recove
   </div>
 </section>
 
-<section id="recovery-optimization">
+<section class="white" id="recovery-optimization">
   <div class="wrap">
     <div class="narrow">
       <div class="eyebrow">After go-live</div>
